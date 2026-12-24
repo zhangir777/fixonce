@@ -1,0 +1,72 @@
+{
+ "model": "offline-rules",
+ "memory": "local",
+ "on": {
+  "all": {
+   "tickets": 34,
+   "solved_by_agent": 30,
+   "escalated": 4,
+   "failed": 0,
+   "wrong_actions": 1,
+   "steps": 3.53,
+   "tokens": 0,
+   "seconds": 0.0
+  },
+  "first": {
+   "tickets": 12,
+   "solved_by_agent": 8,
+   "escalated": 4,
+   "failed": 0,
+   "wrong_actions": 1,
+   "steps": 6.25,
+   "tokens": 0,
+   "seconds": 0.0
+  },
+  "repeat": {
+   "tickets": 22,
+   "solved_by_agent": 22,
+   "escalated": 0,
+   "failed": 0,
+   "wrong_actions": 0,
+   "steps": 2.05,
+   "tokens": 0,
+   "seconds": 0.0
+  },
+  "reused": 22,
+  "reused_from_another_agent": 14
+ },
+ "off": {
+  "all": {
+   "tickets": 34,
+   "solved_by_agent": 22,
+   "escalated": 12,
+   "failed": 0,
+   "wrong_actions": 0,
+   "steps": 6,
+   "tokens": 0,
+   "seconds": 0.0
+  },
+  "first": {
+   "tickets": 12,
+   "solved_by_agent": 8,
+   "escalated": 4,
+   "failed": 0,
+   "wrong_actions": 0,
+   "steps": 6,
+   "tokens": 0,
+   "seconds": 0.0
+  },
+  "repeat": {
+   "tickets": 22,
+   "solved_by_agent": 14,
+   "escalated": 8,
+   "failed": 0,
+   "wrong_actions": 0,
+   "steps": 6,
+   "tokens": 0,
+   "seconds": 0.0
+  },
+  "reused": 0,
+  "reused_from_another_agent": 0
+ }
+}

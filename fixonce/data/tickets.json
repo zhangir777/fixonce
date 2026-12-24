@@ -1,0 +1,240 @@
+[
+ {
+  "id": "T-001",
+  "issue": "blank_labels",
+  "channel": "web",
+  "customer": "Aruna's Bakery",
+  "text": "All my shipping labels print blank since I edited the label template this morning. ORD-20931 is waiting."
+ },
+ {
+  "id": "T-002",
+  "issue": "webhook_signature",
+  "channel": "email",
+  "customer": "Green Yurt",
+  "text": "Our shop stopped receiving order webhooks, every delivery shows 401 signature mismatch."
+ },
+ {
+  "id": "T-003",
+  "issue": "carrier_token",
+  "channel": "phone",
+  "customer": "Pixel Toys",
+  "text": "NordPost rates disappeared from checkout, we can only see the other carriers."
+ },
+ {
+  "id": "T-004",
+  "issue": "stock_sync",
+  "channel": "web",
+  "customer": "Luma Shop",
+  "text": "Stock numbers in Parcelly do not match our shop, we oversold 12 items."
+ },
+ {
+  "id": "T-005",
+  "issue": "double_charge",
+  "channel": "email",
+  "customer": "Nova Books",
+  "text": "I was charged twice this month after I moved from Starter to Pro. INV-5521 and INV-5522."
+ },
+ {
+  "id": "T-006",
+  "issue": "pickup_day",
+  "channel": "phone",
+  "customer": "Orda Outdoor",
+  "text": "Courier pickups are booked for the next day even when we order pickup before noon."
+ },
+ {
+  "id": "T-007",
+  "issue": "sms_missing",
+  "channel": "web",
+  "customer": "Tekton Tools",
+  "text": "Customers in Kazakhstan do not get the tracking SMS messages."
+ },
+ {
+  "id": "T-008",
+  "issue": "export_timeout",
+  "channel": "email",
+  "customer": "Silk Road Tea",
+  "text": "CSV export of all orders runs for minutes and then fails with a timeout."
+ },
+ {
+  "id": "T-009",
+  "issue": "customs_code",
+  "channel": "phone",
+  "customer": "Luma Shop",
+  "text": "Customs forms for parcels to Turkey are rejected with code C-88."
+ },
+ {
+  "id": "T-010",
+  "issue": "stuck_status",
+  "channel": "web",
+  "customer": "Nova Books",
+  "text": "Parcels were delivered days ago but the tracking status is stuck on 'label created'."
+ },
+ {
+  "id": "T-011",
+  "issue": "stuck_status",
+  "channel": "phone",
+  "customer": "Orda Outdoor",
+  "text": "Tracking status stays at 'label created' although customers confirm the parcels were delivered."
+ },
+ {
+  "id": "T-012",
+  "issue": "customs_code",
+  "channel": "web",
+  "customer": "Tekton Tools",
+  "text": "Carrier rejects our customs form, error C-88, nothing in the help center about it."
+ },
+ {
+  "id": "T-013",
+  "issue": "export_timeout",
+  "channel": "email",
+  "customer": "Silk Road Tea",
+  "text": "The yearly orders export times out every time, I need the CSV for my accountant."
+ },
+ {
+  "id": "T-014",
+  "issue": "sms_missing",
+  "channel": "phone",
+  "customer": "Aruna's Bakery",
+  "text": "Tracking SMS never arrives for our Kazakhstan customers, email works fine."
+ },
+ {
+  "id": "T-015",
+  "issue": "pickup_day",
+  "channel": "web",
+  "customer": "Green Yurt",
+  "text": "Every pickup is scheduled for tomorrow although it is before the 15:00 cutoff."
+ },
+ {
+  "id": "T-016",
+  "issue": "double_charge",
+  "channel": "email",
+  "customer": "Pixel Toys",
+  "text": "Two charges on my card this month, I upgraded the plan and was billed for both. Call me at +7 701 555 01 99."
+ },
+ {
+  "id": "T-017",
+  "issue": "stock_sync",
+  "channel": "phone",
+  "customer": "Tekton Tools",
+  "text": "Inventory stock counts have been frozen since last night and do not match the shop."
+ },
+ {
+  "id": "T-018",
+  "issue": "carrier_token",
+  "channel": "web",
+  "customer": "Silk Road Tea",
+  "text": "Cannot buy NordPost labels, it says rates are unavailable for this carrier."
+ },
+ {
+  "id": "T-019",
+  "issue": "webhook_signature",
+  "channel": "email",
+  "customer": "Aruna's Bakery",
+  "text": "Webhooks to our store fail with a 401 error, so new orders are not marked as shipped. Contact dev@lumashop.example."
+ },
+ {
+  "id": "T-020",
+  "issue": "blank_labels",
+  "channel": "phone",
+  "customer": "Green Yurt",
+  "text": "Changed the logo in our label template and now every label comes out blank from the printer."
+ },
+ {
+  "id": "T-021",
+  "issue": "blank_labels_printer",
+  "channel": "email",
+  "customer": "Pixel Toys",
+  "text": "Labels print blank on our new thermal printer. We did not touch the label template."
+ },
+ {
+  "id": "T-022",
+  "issue": "webhook_signature_v5",
+  "channel": "phone",
+  "customer": "Luma Shop",
+  "text": "After the 5.0 release our order webhooks fail with a 401 signature mismatch."
+ },
+ {
+  "id": "T-023",
+  "issue": "blank_labels",
+  "channel": "web",
+  "customer": "Nova Books",
+  "text": "Labels are printing as blank white stickers. We updated the template with a new return address an hour ago."
+ },
+ {
+  "id": "T-024",
+  "issue": "webhook_signature_v5",
+  "channel": "email",
+  "customer": "Orda Outdoor",
+  "text": "Order webhook deliveries are rejected by our shop endpoint, something about the signature being wrong."
+ },
+ {
+  "id": "T-025",
+  "issue": "carrier_token",
+  "channel": "phone",
+  "customer": "Green Yurt",
+  "text": "No NordPost carrier rates are shown for any order since lunch."
+ },
+ {
+  "id": "T-026",
+  "issue": "stock_sync",
+  "channel": "web",
+  "customer": "Pixel Toys",
+  "text": "The stock count is wrong for all products, sold items are not subtracted from inventory."
+ },
+ {
+  "id": "T-027",
+  "issue": "double_charge",
+  "channel": "email",
+  "customer": "Luma Shop",
+  "text": "We upgraded our plan and got charged twice, two invoices for the same month."
+ },
+ {
+  "id": "T-028",
+  "issue": "pickup_day",
+  "channel": "phone",
+  "customer": "Nova Books",
+  "text": "Pickup always lands on the next day, the cutoff seems to be hours too early."
+ },
+ {
+  "id": "T-029",
+  "issue": "sms_missing",
+  "channel": "web",
+  "customer": "Orda Outdoor",
+  "text": "No SMS notifications delivered to customers in Kazakhstan, we get complaints daily."
+ },
+ {
+  "id": "T-030",
+  "issue": "export_timeout",
+  "channel": "email",
+  "customer": "Tekton Tools",
+  "text": "Exporting our orders to CSV fails, the export just spins and times out."
+ },
+ {
+  "id": "T-031",
+  "issue": "customs_code",
+  "channel": "web",
+  "customer": "Silk Road Tea",
+  "text": "Got customs rejection C-88 again on three international parcels."
+ },
+ {
+  "id": "T-032",
+  "issue": "stuck_status",
+  "channel": "email",
+  "customer": "Aruna's Bakery",
+  "text": "Dozens of delivered parcels still have the status 'label created' in tracking."
+ },
+ {
+  "id": "T-033",
+  "issue": "blank_labels_printer",
+  "channel": "phone",
+  "customer": "Nova Books",
+  "text": "Blank labels again and again from the printer, the template was not changed for months."
+ },
+ {
+  "id": "T-034",
+  "issue": "webhook_signature_v5",
+  "channel": "web",
+  "customer": "Orda Outdoor",
+  "text": "Webhooks from Parcelly 5.0 to our shop are rejected, 401, signature is not valid."
+ }
+]

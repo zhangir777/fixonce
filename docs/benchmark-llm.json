@@ -1,0 +1,72 @@
+{
+ "model": "qwen/qwen3.8-27b",
+ "memory": "local",
+ "on": {
+  "all": {
+   "tickets": 8,
+   "solved_by_agent": 7,
+   "escalated": 1,
+   "failed": 0,
+   "wrong_actions": 0,
+   "steps": 2.75,
+   "tokens": 3604,
+   "seconds": 21.51
+  },
+  "first": {
+   "tickets": 4,
+   "solved_by_agent": 3,
+   "escalated": 1,
+   "failed": 0,
+   "wrong_actions": 0,
+   "steps": 3.5,
+   "tokens": 4778,
+   "seconds": 24.93
+  },
+  "repeat": {
+   "tickets": 4,
+   "solved_by_agent": 4,
+   "escalated": 0,
+   "failed": 0,
+   "wrong_actions": 0,
+   "steps": 2,
+   "tokens": 2429,
+   "seconds": 18.09
+  },
+  "reused": 4,
+  "reused_from_another_agent": 3
+ },
+ "off": {
+  "all": {
+   "tickets": 8,
+   "solved_by_agent": 6,
+   "escalated": 2,
+   "failed": 0,
+   "wrong_actions": 0,
+   "steps": 3.25,
+   "tokens": 4212,
+   "seconds": 34.53
+  },
+  "first": {
+   "tickets": 4,
+   "solved_by_agent": 3,
+   "escalated": 1,
+   "failed": 0,
+   "wrong_actions": 0,
+   "steps": 3.25,
+   "tokens": 4206,
+   "seconds": 34.47
+  },
+  "repeat": {
+   "tickets": 4,
+   "solved_by_agent": 3,
+   "escalated": 1,
+   "failed": 0,
+   "wrong_actions": 0,
+   "steps": 3.25,
+   "tokens": 4218,
+   "seconds": 34.59
+  },
+  "reused": 0,
+  "reused_from_another_agent": 0
+ }
+}
