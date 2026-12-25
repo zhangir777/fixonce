@@ -144,7 +144,9 @@ def providers_from_env() -> list[Provider]:
         found.append(Provider("groq", url, key, os.getenv("GROQ_MODEL", "openai/gpt-oss-120b")))
     if key := os.getenv("GEMINI_API_KEY"):
         url = "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions"
-        found.append(Provider("gemini", url, key, os.getenv("GEMINI_MODEL", "gemini-2.5-flash")))
+        found.append(
+            Provider("gemini", url, key, os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite"))
+        )
     return found
 
 
