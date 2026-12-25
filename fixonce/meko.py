@@ -1,8 +1,9 @@
 """Shared memory in Meko (https://docs.mekodata.ai), reached over MCP and REST.
 
-A draft is a private memory (`memory_add`). Human approval is `memory_promote`, which moves it to
-the learnings that every agent in the datapack can read. The return shapes of the tools are not
-documented, so replies are searched for fields instead of being read at fixed paths.
+A draft is a memory (`memory_add`). Human approval is `memory_promote`, which moves it to the
+knowledge base, next to the help center articles. Agents look for fixes only there: `memory_search`
+returns the drafts of every agent, approved or not. The reply shapes are not documented, the ones
+used here were seen on the real service in December 2026.
 """
 
 import asyncio
@@ -22,6 +23,7 @@ from .world import DATA
 MCP_URL = "https://mcp.mekodata.ai/mcp"
 API_URL = "https://api.mekodata.ai/api/v1"
 TIMEOUT = 30
+MIN_SCORE = 0.2  # rerank_score goes from 0 to 1, a weak match is dropped
 
 
 class MekoMemory:
@@ -126,11 +128,15 @@ class MekoMemory:
             total_tokens=tokens_in + tokens_out,
         )
 
-    async def search(self, query: str, agent_id: str, conv: str) -> list[Hit]:
+    async def _knowledge(self, query: str, agent_id: str, conv: str) -> list[dict]:
         data = await self._call(
-            "memory_search", query=query, conversation_id=conv, agent_id=agent_id, limit=8
+            "knowledgebase_search", query=query, conversation_id=conv, agent_id=agent_id, limit=10
         )
-        return current_only(_hits(data))[:3]
+        return _rows(data, "results")
+
+    async def search(self, query: str, agent_id: str, conv: str) -> list[Hit]:
+        hits = _hits(await self._knowledge(query, agent_id, conv))
+        return current_only([h for h in hits if h.score >= MIN_SCORE])[:3]
 
     async def save_draft(self, fix: Fix, agent_id: str, conv: str) -> str:
         data = await self._call(
@@ -138,40 +144,41 @@ class MekoMemory:
             text=fix.to_text(),
             conversation_id=conv,
             agent_id=agent_id,
-            metadata={"kind": "fix", "fix_id": fix.id, "action": fix.action},
+            # Meko wants the metadata as a JSON string
+            metadata=json.dumps({"kind": "fix", "fix_id": fix.id, "action": fix.action}),
         )
-        if memory_id := _find(data, "memory_id", "id"):
+        if memory_id := _find(data, "id"):
             return memory_id
-        found = await self._call(
-            "memory_search", query=fix.id, conversation_id=conv, agent_id=agent_id, limit=8
-        )
-        for hit in _hits(found):
-            if hit.fix.id == fix.id and hit.memory_id:
-                return hit.memory_id
         raise MemoryFailure("memory_add: no memory id in the reply")
 
     async def approve(self, memory_id: str, agent_id: str, conv: str) -> None:
-        await self._call(
+        data = await self._call(
             "memory_promote", conversation_id=conv, memory_ids=[memory_id], agent_id=agent_id
         )
+        if _find(data, "not_found_ids", kind=list):
+            raise MemoryFailure(f"memory_promote: {memory_id} was not found")
 
     async def shared(self) -> list[Fix]:
         if not self.datapack_id:
             return []
-        params = {"datapack_id": self.datapack_id, "scope": "learnings"}
-        async with (
-            aiohttp.ClientSession(timeout=aiohttp.ClientTimeout(total=TIMEOUT)) as http,
-            http.get(f"{self.api_url}/memories", params=params, headers=self.headers) as r,
-        ):
-            if r.status >= 300:
-                raise MemoryFailure(f"/memories: HTTP {r.status}")
-            return [hit.fix for hit in _hits(await r.json())]
+        fixes, page, pages = [], 1, 1
+        async with aiohttp.ClientSession(timeout=aiohttp.ClientTimeout(total=TIMEOUT)) as http:
+            while page <= pages:
+                params = {"datapack_id": self.datapack_id, "page": page}
+                url = f"{self.api_url}/promoted-memories"
+                async with http.get(url, params=params, headers=self.headers) as r:
+                    if r.status >= 300:
+                        raise MemoryFailure(f"/promoted-memories: HTTP {r.status}")
+                    data = (await r.json())["data"]
+                texts = [row.get("data", "") for row in data["promoted_memories"]]
+                fixes += [fix for text in texts if (fix := Fix.from_text(text))]
+                page, pages = page + 1, data.get("total_pages", 1)
+        return fixes
 
     async def docs(self, query: str, agent_id: str, conv: str) -> str:
-        data = await self._call(
-            "knowledgebase_search", query=query, conversation_id=conv, agent_id=agent_id, limit=2
-        )
-        return (data if isinstance(data, str) else json.dumps(data, ensure_ascii=False))[:2000]
+        rows = await self._knowledge(query, agent_id, conv)
+        articles = [r.get("chunk_text", "") for r in rows if not _memory_id(r)]
+        return "\n\n".join(articles[:2])[:2000] or "No article found."
 
     async def save_report(self, filename: str, text: str) -> None:
         conv = await self.open_conversation("benchmark", filename, "Benchmark report")
@@ -255,23 +262,22 @@ def _find(data, *names: str, kind: type = str):
     return None
 
 
-def _hits(data) -> list[Hit]:
-    """Collect every fix in the reply, with the id and score that sit next to its text."""
-    found: dict[str, Hit] = {}
+def _rows(data, name: str) -> list[dict]:
+    rows = data.get(name) if isinstance(data, dict) else None
+    if not isinstance(rows, list):
+        raise MemoryFailure(f"no {name} in the reply")
+    return rows
 
-    def walk(node, owner: dict) -> None:
-        if isinstance(node, dict):
-            for value in node.values():
-                walk(value, node)
-        elif isinstance(node, list):
-            for value in node:
-                walk(value, owner)
-        elif isinstance(node, str) and (fix := Fix.from_text(node)):
-            score = owner.get("score") or owner.get("similarity") or 0
-            memory_id = owner.get("memory_id") or owner.get("id") or ""
-            hit = Hit(fix, round(float(score), 3), str(memory_id))
-            if fix.id not in found or found[fix.id].score < hit.score:
-                found[fix.id] = hit
 
-    walk(data, {})
-    return sorted(found.values(), key=lambda h: -h.score)
+def _memory_id(row: dict) -> str:
+    """Set for a promoted memory, empty for an article."""
+    return (row.get("metadata_filters") or {}).get("memory_id", "")
+
+
+def _hits(rows: list[dict]) -> list[Hit]:
+    hits = [
+        Hit(fix, round(float(row.get("rerank_score") or 0), 3), _memory_id(row))
+        for row in rows
+        if (fix := Fix.from_text(row.get("chunk_text", "")))
+    ]
+    return sorted(hits, key=lambda h: -h.score)
